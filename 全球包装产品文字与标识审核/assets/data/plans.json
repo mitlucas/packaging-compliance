@@ -1,0 +1,89 @@
+{
+  "plans": [
+    {
+      "code": "free",
+      "name": "免费体验",
+      "price": "0",
+      "period": "永久",
+      "tag": "立即试用",
+      "tag_color": "gray",
+      "highlight": false,
+      "features": [
+        "✅ 浏览法规库(只读)",
+        "✅ 注册即送 1 次极速扫描",
+        "✅ 查看基础风险等级(高/中/低)",
+        "❌ 不含详细法条引用",
+        "❌ 不含整改清单",
+        "❌ 不支持下载报告"
+      ],
+      "cta": "注册领取",
+      "cta_action": "register"
+    },
+    {
+      "code": "pay_per_use",
+      "name": "按次付费",
+      "price": "¥199",
+      "period": "/次",
+      "tag": "灵活",
+      "tag_color": "blue",
+      "highlight": false,
+      "features": [
+        "✅ 全部法规市场支持",
+        "✅ 详细法条原文引用",
+        "✅ 整改清单 + 优先级排序",
+        "✅ PDF 报告下载",
+        "✅ 一次购买,7 天内重复下载",
+        "❌ 不含季度更新提醒"
+      ],
+      "cta": "立即购买",
+      "cta_action": "pay"
+    },
+    {
+      "code": "annual",
+      "name": "年度订阅",
+      "price": "¥4,980",
+      "period": "/年",
+      "tag": "最受欢迎",
+      "tag_color": "orange",
+      "highlight": true,
+      "features": [
+        "✅ 不限次数审核",
+        "✅ 全部法规市场 + 自动更新",
+        "✅ 详细法条原文 + 整改清单",
+        "✅ PDF / Word 报告下载",
+        "✅ 法规变更自动邮件提醒",
+        "✅ 团队协作(最多 5 人)",
+        "✅ 优先客户支持(24h 响应)"
+      ],
+      "saving": "相当于 ¥415/月(对比按次)",
+      "cta": "立即订阅",
+      "cta_action": "subscribe"
+    },
+    {
+      "code": "enterprise",
+      "name": "企业定制",
+      "price": "联系销售",
+      "period": "",
+      "tag": "大客户",
+      "tag_color": "teal",
+      "highlight": false,
+      "features": [
+        "✅ 不限次数 / 不限团队人数",
+        "✅ 自定义法规市场",
+        "✅ API 接口对接",
+        "✅ 专属合规顾问",
+        "✅ 季度法规更新报告",
+        "✅ SLA 服务保障"
+      ],
+      "cta": "联系销售",
+      "cta_action": "contact"
+    }
+  ],
+  "stats": {
+    "regulations_count": "150+",
+    "markets_count": "7",
+    "audited_count": "12,860+",
+    "satisfaction": "98.5%",
+    "avg_report_time": "3 分钟"
+  }
+}

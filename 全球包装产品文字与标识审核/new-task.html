@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新建审核任务 · 4 步创建</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="regulations.html">法规库</a></li>
+        <li><a href="new-task.html" class="active">新建审核</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="report-detail.html">报告样例</a></li>
+      </ul>
+      <div class="user-menu">
+        <button class="btn-register" id="btnShowRegister">注册</button>
+        <button class="btn-login" id="btnShowLogin">登录</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 48px 0;">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">NEW TASK</span>
+      <h1 class="hero-title">新建审核任务</h1>
+      <p class="hero-subtitle">4 步完成 · 系统自动匹配法规并生成报告</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 32px;">
+    <div class="section-inner" style="max-width: 880px;">
+      <!-- 步骤指示器 -->
+      <div class="steps-indicator" id="stepsIndicator">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <div class="step-label">选市场</div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <div class="step-label">传文件</div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <div class="step-label">补信息</div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <div class="step-label">提交</div>
+        </div>
+      </div>
+
+      <!-- 步骤容器 -->
+      <div style="background: white; border-radius: 12px; padding: 32px; box-shadow: var(--shadow-sm);">
+
+        <!-- Step 1: 选市场 -->
+        <div class="task-step" id="step-1">
+          <h2 style="margin-bottom: 8px;">📍 Step 1 · 选择目标市场</h2>
+          <p style="color: var(--text-light); margin-bottom: 24px;">支持多选 · 每个市场的法规库独立配置</p>
+
+          <div class="market-chips" id="step1Markets"></div>
+
+          <div style="margin-top: 16px; font-size: 13px; color: var(--text-light);">
+            已选 <strong id="step1Count">0</strong> 个市场 · 系统将匹配 <strong id="step1RegCount">0</strong> 条法规
+          </div>
+
+          <div style="margin-top: 32px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button class="btn btn-primary" id="step1Next">下一步:传文件 →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: 传文件 -->
+        <div class="task-step hidden" id="step-2">
+          <h2 style="margin-bottom: 8px;">📤 Step 2 · 上传包装文件</h2>
+          <p style="color: var(--text-light); margin-bottom: 24px;">正 / 反 / 侧三视图必传 · 说明书可选</p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+            <div class="file-upload" id="step2PackageUpload" style="padding: 48px 24px;">
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
+              <div class="file-upload-icon" style="font-size: 48px;">📦</div>
+              <div class="file-upload-text" style="font-size: 14px;">
+                <strong>包装三视图</strong><br/>
+                PDF / JPG / PNG · 正反侧三张
+              </div>
+            </div>
+
+            <div class="file-upload" id="step2ManualUpload" style="padding: 48px 24px;">
+              <input type="file" accept=".pdf,.doc,.docx" hidden />
+              <div class="file-upload-icon" style="font-size: 48px;">📋</div>
+              <div class="file-upload-text" style="font-size: 14px;">
+                <strong>产品说明书</strong> (可选)<br/>
+                PDF / DOC
+              </div>
+            </div>
+          </div>
+
+          <div id="uploadedFiles" style="margin-bottom: 16px;"></div>
+
+          <div style="margin-top: 32px; display: flex; justify-content: space-between; gap: 12px;">
+            <button class="btn btn-secondary" id="step2Prev">← 上一步</button>
+            <button class="btn btn-primary" id="step2Next">下一步:补信息 →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: 补信息 -->
+        <div class="task-step hidden" id="step-3">
+          <h2 style="margin-bottom: 8px;">🧪 Step 3 · 补充产品信息</h2>
+          <p style="color: var(--text-light); margin-bottom: 24px;">材质 / 成分 / 适用年龄 · 越详细越精准</p>
+
+          <div class="form-group">
+            <label class="form-label">产品名称 <span style="color:#DC2626;">*</span></label>
+            <input type="text" class="form-input" id="step3ProductName" placeholder="例如:儿童塑料积木套装 100 件" />
+          </div>
+
+          <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label">产品品类 <span style="color:#DC2626;">*</span></label>
+              <select class="form-input" id="step3Category">
+                <option value="">加载中...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">适用年龄</label>
+              <select class="form-input" id="step3AgeRange">
+                <option value="">不限</option>
+                <option value="0-3">0-3 岁</option>
+                <option value="3-6">3-6 岁</option>
+                <option value="6-12">6-12 岁</option>
+                <option value="12+">12 岁以上</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">主要材质(可多选)</label>
+            <div class="market-chips" id="step3Materials">
+              <div class="market-chip" data-val="塑料">塑料</div>
+              <div class="market-chip" data-val="金属">金属</div>
+              <div class="market-chip" data-val="玻璃">玻璃</div>
+              <div class="market-chip" data-val="纸质">纸质</div>
+              <div class="market-chip" data-val="木材">木材</div>
+              <div class="market-chip" data-val="纺织">纺织</div>
+              <div class="market-chip" data-val="陶瓷">陶瓷</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">特殊属性(可多选)</label>
+            <div class="market-chips">
+              <div class="market-chip" data-val="battery">含电池</div>
+              <div class="market-chip" data-val="magnet">含磁铁</div>
+              <div class="market-chip" data-val="food_contact">食品接触</div>
+              <div class="market-chip" data-val="small_parts">小部件</div>
+              <div class="market-chip" data-val="liquid">液体</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">其他备注</label>
+            <textarea class="form-input" rows="3" placeholder="其他需要说明的信息(可选)"></textarea>
+          </div>
+
+          <div style="margin-top: 32px; display: flex; justify-content: space-between; gap: 12px;">
+            <button class="btn btn-secondary" id="step3Prev">← 上一步</button>
+            <button class="btn btn-primary" id="step3Next">下一步:提交 →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: 提交 -->
+        <div class="task-step hidden" id="step-4">
+          <h2 style="margin-bottom: 8px;">🚀 Step 4 · 确认并提交</h2>
+          <p style="color: var(--text-light); margin-bottom: 24px;">最后检查 · 提交后系统将开始审核</p>
+
+          <div style="background: var(--bg); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 12px;">📋 任务摘要</h3>
+            <div id="step4Summary"></div>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 12px;">💰 费用确认</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>本次审核消耗:</span>
+              <strong style="font-size: 24px; color: #92400E;">1 次免费额度</strong>
+            </div>
+            <div style="font-size: 13px; color: #78350F; margin-top: 8px;">
+              免费版用户首单赠送 1 次,本次使用后剩余 <strong>0 次</strong>。
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <strong>📧 审核完成通知:</strong> 提交后系统将在 3 分钟内处理完毕,届时您将在用户中心看到结果,并收到邮件提醒。
+          </div>
+
+          <div style="margin-top: 32px; display: flex; justify-content: space-between; gap: 12px;">
+            <button class="btn btn-secondary" id="step4Prev">← 上一步</button>
+            <button class="btn btn-cta" id="step4Submit">🚀 确认提交并扣减次数</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">© 2026 全球包装合规审核 · v2.0</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">登录</button>
+      </form>
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">注册并领取</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/task.js"></script>
+</body>
+</html>

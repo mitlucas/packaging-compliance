@@ -1,0 +1,102 @@
+{
+  "reports": [
+    {
+      "id": "rpt_2026_001",
+      "title": "儿童塑料积木套装 · 美国 / 欧盟双市场审核",
+      "product_name": "儿童塑料积木套装 (ABC-1234)",
+      "category": "玩具",
+      "markets": ["美国", "欧盟"],
+      "status": "已完成",
+      "risk_level": "中",
+      "created_at": "2026-08-13 14:23",
+      "completed_at": "2026-08-13 14:26",
+      "violations_count": 4,
+      "fixes_done": 2,
+      "fixes_pending": 2
+    },
+    {
+      "id": "rpt_2026_002",
+      "title": "电动牙刷 · 阿联酋市场审核",
+      "product_name": "Sonic 电动牙刷 Pro",
+      "category": "电子产品",
+      "markets": ["阿联酋"],
+      "status": "已完成",
+      "risk_level": "低",
+      "created_at": "2026-08-10 09:15",
+      "completed_at": "2026-08-10 09:18",
+      "violations_count": 1,
+      "fixes_done": 1,
+      "fixes_pending": 0
+    },
+    {
+      "id": "rpt_2026_003",
+      "title": "玻璃食品罐 · 德国市场审核",
+      "product_name": "Premium 玻璃食品罐 500ml",
+      "category": "食品接触",
+      "markets": ["德国"],
+      "status": "审核中",
+      "risk_level": "—",
+      "created_at": "2026-08-14 11:42",
+      "completed_at": null,
+      "violations_count": null,
+      "fixes_done": 0,
+      "fixes_pending": 0
+    },
+    {
+      "id": "rpt_2026_004",
+      "title": "毛绒玩具熊 · 英国市场审核",
+      "product_name": "Soft Bear 毛绒玩具",
+      "category": "玩具",
+      "markets": ["英国"],
+      "status": "待整改",
+      "risk_level": "高",
+      "created_at": "2026-08-12 16:05",
+      "completed_at": "2026-08-12 16:08",
+      "violations_count": 6,
+      "fixes_done": 3,
+      "fixes_pending": 3
+    }
+  ],
+  "demo_violations": [
+    {
+      "id": "v1",
+      "level": "高",
+      "title": "塑料袋窒息警告缺失",
+      "law": "16 CFR 1500.19 / PPWD Art. 11",
+      "location": "包装正面 - 塑料袋区域",
+      "description": "厚度小于 1 mil (0.0254 mm) 的塑料薄膜包装必须显著标注窒息警告。",
+      "fix_action": "添加警告语: \"⚠️ WARNING: To avoid danger of suffocation, keep this plastic bag away from babies and children. Do not use this bag in cribs, beds, carriages or play pens.\"",
+      "law_full": "依据美国联邦法规 16 CFR § 1500.19,凡是厚度小于 0.001 英寸 (0.0254 mm) 的塑料薄膜袋必须显著显示以下警告: \"PLASTIC BAGS CAN BE DANGEROUS. TO AVOID DANGER OF SUFFOCATION, KEEP THIS BAG AWAY FROM BABIES AND CHILDREN. DO NOT USE THIS BAG IN CRIBS, BEDS, CARRIAGES OR PLAY PENS. THIS BAG IS NOT A TOY.\" 警告语应使用对比鲜明的颜色,且不小于规定字号。"
+    },
+    {
+      "id": "v2",
+      "level": "中",
+      "title": "回收标志(Resin Code)位置错误",
+      "law": "16 CFR Part 145 / 欧盟 PPWD",
+      "location": "包装底部 - 回收三角形区域",
+      "description": "回收三角形应内嵌正确塑料树脂代码(本产品 PVC 应为 3),且位于易于查看的位置。",
+      "fix_action": "在回收三角形中央标注数字 \"3\"(PVC 树脂代码),并确保三角形尺寸不小于 8mm。",
+      "law_full": "依据 SPI Resin Identification Code 体系,聚氯乙烯 (PVC) 应标记为 \"3\"。回收三角形应至少 8mm 大小,通常置于包装底部或侧面,易于消费者在购买时查看。欧盟 PPWD (Directive 94/62/EC) 同样要求包装标记其材料组成成分,以促进循环利用。"
+    },
+    {
+      "id": "v3",
+      "level": "中",
+      "title": "CE 标志高度不达标",
+      "law": "欧盟 Regulation (EC) No 765/2008",
+      "location": "包装正面 - 标志区域",
+      "description": "CE 标志最小高度应为 5mm,当前测量约为 3.5mm。",
+      "fix_action": "放大 CE 标志至最小 5mm 高度(等比例),并保持标志清晰可读。",
+      "law_full": "依据欧盟 Regulation (EC) No 765/2008 Article 5 及 Decision 768/2008/EC,CE 标志必须符合以下要求: 1) 最小高度 5mm;2) 各组成部分比例固定,字母高度 = 标志总高度 × 0.75;3) 标志清晰可见;4) 不可更改比例变形。"
+    },
+    {
+      "id": "v4",
+      "level": "低",
+      "title": "阿联酋阿拉伯文标注字号偏小",
+      "law": "GSO 1943:2016 / UAE.S 5009",
+      "location": "包装背面 - 信息区域",
+      "description": "阿联酋市场要求阿拉伯文标注的字号应不小于英文的 1/2,当前为 1/3。",
+      "fix_action": "将阿拉伯文标注字号放大至英文的 1/2 或以上。",
+      "law_full": "依据 GSO 1943:2016《海湾国家阿拉伯文标识指南》及 UAE.S 5009:2019《产品标签通用要求》,海湾国家市场销售的进口产品必须使用阿拉伯文标注产品名称、成分、原产国、生产商/进口商等核心信息,阿拉伯文字号应不小于其他语言文字号的 50%。"
+    }
+  ]
+}

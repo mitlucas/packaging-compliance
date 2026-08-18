@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>审核报告详情 · 示例</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="regulations.html">法规库</a></li>
+        <li><a href="new-task.html">新建审核</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="report-detail.html" class="active">报告样例</a></li>
+      </ul>
+      <div class="user-menu">
+        <button class="btn-register" id="btnShowRegister">注册</button>
+        <button class="btn-login" id="btnShowLogin">登录</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 48px 0;">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">REPORT DETAIL · 示例报告</span>
+      <h1 class="hero-title">儿童塑料积木套装 · 美国 / 欧盟双市场审核</h1>
+      <p class="hero-subtitle">报告编号 RPT-2026-001 · 提交于 2026-08-13 14:23 · 完成于 14:26</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 32px;">
+    <div class="section-inner" style="max-width: 1080px;">
+
+      <!-- 顶部摘要卡 -->
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 32px; background: white; border-radius: 12px; padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px;">
+
+        <!-- 风险圆环 -->
+        <div>
+          <div class="risk-ring">
+            <svg viewBox="0 0 100 100" style="transform: rotate(-90deg);">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#FEE2E2" stroke-width="8" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#DC2626" stroke-width="8"
+                stroke-dasharray="263.89" stroke-dashoffset="65.97" stroke-linecap="round" />
+            </svg>
+            <div class="risk-ring-label">
+              <div class="risk-ring-label-num" style="color:#DC2626;">4</div>
+              <div class="risk-ring-label-text">违规点</div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 12px;">
+            <span class="risk-tag risk-mid">综合等级:中</span>
+          </div>
+        </div>
+
+        <!-- 摘要信息 -->
+        <div>
+          <h2 style="margin-bottom: 16px;">📋 报告概览</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px;">
+            <div><strong>产品名称:</strong> 儿童塑料积木套装 (ABC-1234)</div>
+            <div><strong>产品类目:</strong> 玩具</div>
+            <div><strong>目标市场:</strong> 🇺🇸 美国 · 🇪🇺 欧盟</div>
+            <div><strong>适用年龄:</strong> 3-6 岁</div>
+            <div><strong>主要材质:</strong> ABS 塑料 + 纸质包装</div>
+            <div><strong>特殊属性:</strong> 小部件</div>
+            <div><strong>审核完成时间:</strong> 3 分 12 秒</div>
+            <div><strong>审核引擎版本:</strong> v2.4.1</div>
+          </div>
+          <div style="margin-top: 16px;">
+            <strong>整体建议:</strong>
+            <span class="risk-tag risk-mid">建议尽快整改 2 处中风险点</span>
+          </div>
+          <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-primary">📥 下载 PDF 报告</button>
+            <button class="btn btn-secondary">📤 分享给团队</button>
+            <button class="btn btn-secondary">🖨️ 打印</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 风险统计卡 -->
+      <div class="task-board">
+        <div class="task-stat stat-fix">
+          <div class="task-stat-num">1</div>
+          <div class="task-stat-label">🔴 高风险</div>
+        </div>
+        <div class="task-stat stat-active">
+          <div class="task-stat-num">2</div>
+          <div class="task-stat-label">🟡 中风险</div>
+        </div>
+        <div class="task-stat stat-done">
+          <div class="task-stat-num">1</div>
+          <div class="task-stat-label">🟢 低风险</div>
+        </div>
+        <div class="task-stat">
+          <div class="task-stat-num">23</div>
+          <div class="task-stat-label">✅ 已合规项</div>
+        </div>
+      </div>
+
+      <!-- 违规清单 -->
+      <h2 style="margin-bottom: 16px; margin-top: 32px;">⚠️ 违规点清单</h2>
+      <p style="color: var(--text-light); margin-bottom: 24px;">
+        共 <strong>4</strong> 处违规 · 按风险等级排序 · 点击 "查看法条原文" 可展开详细法规引用
+      </p>
+
+      <div class="violation-list" id="violationList">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <!-- 整改清单摘要 -->
+      <div style="background: white; border-radius: 12px; padding: 24px; margin-top: 32px; box-shadow: var(--shadow-sm);">
+        <h2 style="margin-bottom: 16px;">✅ 整改清单</h2>
+        <ol style="line-height: 2; padding-left: 20px;">
+          <li><strong>P0 · 紧急:</strong> 在塑料袋上添加窒息警告语(美国 16 CFR 1500.19 + 欧盟 PPWD Art. 11)</li>
+          <li><strong>P1 · 重要:</strong> 调整回收标志位置 + 修正 PVC 树脂代码为 "3"(16 CFR Part 145 + 欧盟 PPWD)</li>
+          <li><strong>P1 · 重要:</strong> 放大 CE 标志至最小 5mm(欧盟 Regulation (EC) No 765/2008)</li>
+          <li><strong>P2 · 建议:</strong> 阿拉伯文标注字号放大至英文的 1/2(GSO 1943:2016)</li>
+        </ol>
+      </div>
+
+      <!-- 免责声明 -->
+      <div class="callout callout-warning" style="margin-top: 24px;">
+        <strong>⚠️ 免责声明:</strong>
+        本报告由算法自动生成,基于上传材料 + 法规数据库比对得出。仅供参考,不替代第三方检测机构的正式检测报告。
+        正式投放市场前,建议委托当地授权机构进行最终验证。
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">© 2026 全球包装合规审核 · v2.0</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">登录</button>
+      </form>
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">注册并领取</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/report-detail.js"></script>
+</body>
+</html>

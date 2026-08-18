@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户中心 · 我的审核任务</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="regulations.html">法规库</a></li>
+        <li><a href="new-task.html">新建审核</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="report-detail.html">报告样例</a></li>
+      </ul>
+      <div class="user-menu">
+        <button class="btn-register" id="btnShowRegister">注册</button>
+        <button class="btn-login" id="btnShowLogin">登录</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 56px 0;">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">USER CENTER</span>
+      <h1 class="hero-title">用户中心</h1>
+      <p class="hero-subtitle">管理您的审核任务、订阅套餐与历史报告</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 48px;">
+    <div class="section-inner">
+      <div class="user-center-layout">
+
+        <!-- 侧边栏 -->
+        <aside class="user-sidebar">
+          <div class="user-info-card">
+            <div class="user-avatar">L</div>
+            <div class="user-info-name">lucas</div>
+            <div class="user-info-email">lucas@example.com</div>
+            <span class="user-info-plan">免费版</span>
+          </div>
+
+          <ul class="user-nav">
+            <li class="user-nav-item active" data-tab="tasks">
+              <span class="user-nav-icon">📋</span>
+              <span>我的任务</span>
+            </li>
+            <li class="user-nav-item" data-tab="reports">
+              <span class="user-nav-icon">📑</span>
+              <span>历史报告</span>
+            </li>
+            <li class="user-nav-item" data-tab="subscription">
+              <span class="user-nav-icon">💳</span>
+              <span>订阅管理</span>
+            </li>
+            <li class="user-nav-item" data-tab="profile">
+              <span class="user-nav-icon">👤</span>
+              <span>个人资料</span>
+            </li>
+            <li class="user-nav-item" data-tab="team">
+              <span class="user-nav-icon">👥</span>
+              <span>团队协作</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- 主区域 -->
+        <main>
+          <!-- 我的任务 -->
+          <div id="tab-tasks">
+            <h2 style="margin-bottom: 24px;">📋 我的审核任务</h2>
+
+            <div class="task-board">
+              <div class="task-stat">
+                <div class="task-stat-num">12</div>
+                <div class="task-stat-label">总任务</div>
+              </div>
+              <div class="task-stat stat-active">
+                <div class="task-stat-num">2</div>
+                <div class="task-stat-label">审核中</div>
+              </div>
+              <div class="task-stat stat-done">
+                <div class="task-stat-num">8</div>
+                <div class="task-stat-label">已完成</div>
+              </div>
+              <div class="task-stat stat-fix">
+                <div class="task-stat-num">2</div>
+                <div class="task-stat-label">待整改</div>
+              </div>
+            </div>
+
+            <div class="task-list" id="myTasksList"></div>
+
+            <div style="text-align: center; margin-top: 32px;">
+              <a class="btn btn-cta" href="new-task.html">📤 新建审核任务</a>
+            </div>
+          </div>
+
+          <!-- 历史报告 -->
+          <div id="tab-reports" style="display: none;">
+            <h2 style="margin-bottom: 24px;">📑 历史报告</h2>
+            <div class="task-list" id="historyReportsList"></div>
+          </div>
+
+          <!-- 订阅管理 -->
+          <div id="tab-subscription" style="display: none;">
+            <h2 style="margin-bottom: 24px;">💳 订阅管理</h2>
+
+            <div class="plan-card highlight" style="max-width: 480px;">
+              <div class="plan-tag tag-orange">当前套餐</div>
+              <div class="plan-name">免费版</div>
+              <div class="plan-price">¥0</div>
+              <ul class="plan-features">
+                <li>✅ 1 次极速扫描(已使用 0 / 1)</li>
+                <li>✅ 浏览法规库</li>
+                <li>❌ 不含详细法条引用</li>
+                <li>❌ 不含 PDF 下载</li>
+              </ul>
+              <button class="plan-cta" onclick="alert('演示版本,暂不处理实际升级')">升级到年度订阅</button>
+            </div>
+          </div>
+
+          <!-- 个人资料 -->
+          <div id="tab-profile" style="display: none;">
+            <h2 style="margin-bottom: 24px;">👤 个人资料</h2>
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: var(--shadow-sm);">
+              <div class="form-group">
+                <label class="form-label">邮箱</label>
+                <input type="email" class="form-input" value="lucas@example.com" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">公司名称</label>
+                <input type="text" class="form-input" value="ABC Trading Co." />
+              </div>
+              <div class="form-group">
+                <label class="form-label">主营产品类目</label>
+                <select class="form-input">
+                  <option>玩具</option>
+                  <option>电子产品</option>
+                  <option>食品接触</option>
+                  <option>一般消费品</option>
+                </select>
+              </div>
+              <button class="btn btn-primary">保存修改</button>
+            </div>
+          </div>
+
+          <!-- 团队协作 -->
+          <div id="tab-team" style="display: none;">
+            <h2 style="margin-bottom: 24px;">👥 团队协作</h2>
+            <div class="callout callout-info">
+              <strong>说明:</strong> 团队协作功能仅年度订阅及以上可用。当前为免费版,无法邀请成员。
+              <br/><br/>
+              <a class="btn btn-cta" href="#subscription">升级解锁</a>
+            </div>
+          </div>
+        </main>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">© 2026 全球包装合规审核 · v2.0</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">登录</button>
+      </form>
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">注册并领取</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法规库 · 全球包装审核</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="regulations.html" class="active">法规库</a></li>
+        <li><a href="new-task.html">新建审核</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="report-detail.html">报告样例</a></li>
+      </ul>
+      <div class="user-menu" id="userMenu">
+        <button class="btn-login" id="btnShowLogin">登录</button>
+        <button class="btn-register" id="btnShowRegister">注册</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">REGULATORY KNOWLEDGE BASE</span>
+      <h1 class="hero-title">法规库</h1>
+      <p class="hero-subtitle">
+        7 大市场 · 150+ 条法规 · 每条含法条原文 + 常见违规 + 官方链接
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-cta" href="new-task.html">📤 立即开始审核</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 32px;">
+    <div class="section-inner">
+      <!-- 筛选器 -->
+      <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 24px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; align-items: end;">
+          <div>
+            <label class="form-label">🔍 关键词搜索</label>
+            <input type="text" class="form-input" id="searchInput" placeholder="搜索法规名称、条款、关键词..." />
+          </div>
+          <div>
+            <label class="form-label">🌍 市场</label>
+            <select class="form-input" id="marketFilter">
+              <option value="">全部市场</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">📦 品类</label>
+            <select class="form-input" id="categoryFilter">
+              <option value="">全部品类</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="btnReset">重置</button>
+        </div>
+      </div>
+
+      <!-- 市场卡片(用于选择查看) -->
+      <div class="markets-compact" id="marketsCompact" style="margin-bottom: 32px;"></div>
+
+      <!-- 法规列表 -->
+      <div id="regsList"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">© 2026 全球包装合规审核 · v2.0</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">登录</button>
+      </form>
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">注册并领取</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    const MARKETS_URL = 'assets/data/markets.json';
+
+    // 内置法规数据(简化版,完整数据来自 markets.json 的 highlights)
+    const REGS_DATA = {
+      'US': [
+        { code: 'CPSC', name: 'CPSC 消费品安全', cat: 'general', desc: '美国消费品安全委员会法规体系,涵盖消费品(包括玩具)的物理、化学、电气安全。', official: 'https://www.cpsc.gov' },
+        { code: 'FTC', name: 'FTC 包装标识', cat: 'general', desc: '联邦贸易委员会对包装标识、广告、回收标志的监管。', official: 'https://www.ftc.gov' },
+        { code: 'Prop 65', name: '加州 65 号提案', cat: 'chemical', desc: '要求对暴露于致癌或生殖毒性化学物质的产品提供清晰警告。', official: 'https://oehha.ca.gov/proposition-65' }
+      ],
+      'EU': [
+        { code: 'CE', name: 'CE 标志', cat: 'general', desc: '欧盟符合性标志,声明产品符合欧盟相关指令。最小高度 5mm。', official: 'https://ec.europa.eu/growth/single-market/ce-marking_en' },
+        { code: 'PPWD', name: '包装和包装废弃物指令', cat: 'environment', desc: '94/62/EC,要求所有包装最小化、可回收、可重复使用,并标注材料组成。', official: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0062' },
+        { code: 'REACH', name: 'REACH 化学品法规', cat: 'chemical', desc: '化学品注册、评估、授权和限制。SVHC 清单超过 200 项物质。', official: 'https://echa.europa.eu/regulations/reach' }
+      ],
+      'DE': [
+        { code: 'VerpackG', name: 'Verpackungsgesetz 包装法', cat: 'environment', desc: '德国强制要求所有包装在 LUCID 注册并参与绿点系统(双系统)。', official: 'https://www.verpackungsregister.org' }
+      ],
+      'UK': [
+        { code: 'UKCA', name: 'UKCA 标志', cat: 'general', desc: '脱欧后英国市场符合性标志,不可直接用 CE 替代。', official: 'https://www.gov.uk/guidance/using-the-ukca-marking' },
+        { code: 'EPR', name: 'EPR 延伸生产者责任', cat: 'environment', desc: '生产者需注册并报告包装数据,与欧盟 EPR 框架类似。', official: 'https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging' }
+      ],
+      'CA': [
+        { code: 'CCPSA', name: '加拿大消费品安全法', cat: 'general', desc: '要求法英双语标注、窒息警告、第三方检测报告。', official: 'https://www.canada.ca/en/health-canada/services/consumer-product-safety.html' }
+      ],
+      'UAE': [
+        { code: 'GSO', name: 'GSO 海湾标准', cat: 'general', desc: '海湾国家标准化组织,要求阿拉伯文标注、清真认证(食品接触)。', official: 'https://www.gso.org.sa' },
+        { code: 'ESMA', name: 'ESMA 阿联酋标准化', cat: 'general', desc: '阿联酋标准化与计量局,产品安全评估与 ECAS 认证。', official: 'https://www.esma.gov.ae' }
+      ],
+      'CHILD': [
+        { code: 'EN 71', name: 'EN 71 玩具安全', cat: 'toy', desc: '欧洲玩具安全标准,涵盖物理机械、易燃、化学 13 部分。', official: 'https://en-standard.eu' },
+        { code: 'ASTM F963', name: 'ASTM F963 玩具安全', cat: 'toy', desc: '美国玩具安全标准,跨市场普遍适用。', official: 'https://www.astm.org' }
+      ]
+    };
+
+    let allRegs = [];
+    let markets = [];
+
+    async function init() {
+      try {
+        const res = await fetch(MARKETS_URL);
+        const data = await res.json();
+        markets = data.markets;
+
+        // 展开法规数据
+        markets.forEach(m => {
+          (REGS_DATA[m.code] || []).forEach(r => {
+            allRegs.push({
+              ...r,
+              market: m.name,
+              market_code: m.code,
+              market_icon: m.icon
+            });
+          });
+        });
+
+        renderMarketCompact();
+        renderFilters();
+        renderList(allRegs);
+        bindEvents();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderMarketCompact() {
+      const wrap = document.getElementById('marketsCompact');
+      if (!wrap) return;
+      wrap.innerHTML = markets.map(m => `
+        <div class="market-mini" onclick="document.getElementById('marketFilter').value='${m.code}';document.getElementById('marketFilter').dispatchEvent(new Event('change'));">
+          <div class="market-mini-icon">${m.icon}</div>
+          <div class="market-mini-name">${m.name}</div>
+          <div class="market-mini-count">${m.regulations.length} 条法规</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFilters() {
+      const marketSel = document.getElementById('marketFilter');
+      if (marketSel) {
+        marketSel.innerHTML = '<option value="">全部市场</option>' +
+          markets.map(m => `<option value="${m.code}">${m.icon} ${m.name}</option>`).join('');
+      }
+      const catSel = document.getElementById('categoryFilter');
+      if (catSel) {
+        const cats = [...new Set(allRegs.map(r => r.cat))];
+        catSel.innerHTML = '<option value="">全部品类</option>' +
+          cats.map(c => `<option value="${c}">${getCatName(c)}</option>`).join('');
+      }
+    }
+
+    function getCatName(code) {
+      const map = { 'general': '通用', 'toy': '玩具', 'chemical': '化学', 'environment': '环境' };
+      return map[code] || code;
+    }
+
+    function renderList(regs) {
+      const list = document.getElementById('regsList');
+      if (!list) return;
+      if (regs.length === 0) {
+        list.innerHTML = '<div class="empty-state"><p>未找到匹配的法规</p></div>';
+        return;
+      }
+      list.innerHTML = regs.map(r => `
+        <div style="background:white;border-radius:12px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:12px;border-left:4px solid var(--primary);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <span style="font-size:24px;margin-right:8px;">${r.market_icon}</span>
+              <strong style="font-size:18px;">${r.name}</strong>
+              <span style="background:var(--bg);padding:2px 10px;border-radius:12px;font-size:12px;color:var(--text-light);margin-left:8px;">${r.code}</span>
+            </div>
+            <span class="risk-tag risk-low">${r.market}</span>
+          </div>
+          <p style="color:var(--text-light);font-size:14px;line-height:1.7;margin-bottom:8px;">${r.desc}</p>
+          <a href="${r.official}" target="_blank" style="color:var(--primary);font-size:13px;">📜 查看法条原文 →</a>
+        </div>
+      `).join('');
+    }
+
+    function bindEvents() {
+      const search = document.getElementById('searchInput');
+      const market = document.getElementById('marketFilter');
+      const cat = document.getElementById('categoryFilter');
+      const btnReset = document.getElementById('btnReset');
+
+      function filter() {
+        const q = (search?.value || '').toLowerCase();
+        const m = market?.value || '';
+        const c = cat?.value || '';
+        const filtered = allRegs.filter(r => {
+          if (m && r.market_code !== m) return false;
+          if (c && r.cat !== c) return false;
+          if (q && !((r.name + r.code + r.desc).toLowerCase().includes(q))) return false;
+          return true;
+        });
+        renderList(filtered);
+      }
+
+      search?.addEventListener('input', filter);
+      market?.addEventListener('change', filter);
+      cat?.addEventListener('change', filter);
+      btnReset?.addEventListener('click', () => {
+        if (search) search.value = '';
+        if (market) market.value = '';
+        if (cat) cat.value = '';
+        renderList(allRegs);
+      });
+
+      // URL 参数预筛选
+      const params = new URLSearchParams(location.search);
+      const mParam = params.get('market');
+      if (mParam && market) {
+        market.value = mParam;
+        filter();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>

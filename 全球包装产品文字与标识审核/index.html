@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>包装合规审核 · 上传照片 3 分钟出报告</title>
+  <meta name="description" content="AI 驱动的一站式包装合规审核平台 · 覆盖 7 大法规市场 · 3 分钟生成风险报告 · 含详细法条引用与整改清单" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="regulations.html">法规库</a></li>
+        <li><a href="new-task.html">新建审核</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="report-detail.html">报告样例</a></li>
+      </ul>
+      <div class="user-menu" id="userMenu">
+        <!-- JS 动态渲染:未登录显示登录/注册,登录后显示头像+我的任务 -->
+        <button class="btn-login" id="btnShowLogin">登录</button>
+        <button class="btn-register" id="btnShowRegister">注册</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- ========== Hero(行动导向) ========== -->
+  <header class="hero hero-action">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">AI 驱动的包装合规审核平台 · v2.0</span>
+      <h1 class="hero-title">上传包装照片<br/>3 分钟获取全球合规报告</h1>
+      <p class="hero-subtitle">
+        基于 <strong>7 大法规市场</strong> · <strong>150+ 条核心法规</strong> · <strong>5 步极简审核</strong><br/>
+        覆盖美国 CPSC / 欧盟 CE / 德国 LUCID / 英国 UKCA / 加拿大 CCPSA / 中东 GSO / 儿童产品 EN 71
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-cta" href="#submitPanel">📤 立即开始免费审核</a>
+        <a class="btn btn-outline-white" href="report-detail.html">查看示例报告</a>
+      </div>
+      <div style="margin-top: 24px; font-size: 13px; opacity: 0.85;">
+        ✅ 注册即送 1 次极速扫描 &nbsp;|&nbsp; ✅ 不限次数重看报告 &nbsp;|&nbsp; ✅ 无需信用卡
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 信任数据条 ========== -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div>
+        <div class="trust-item-num">150+</div>
+        <div class="trust-item-label">已收录法规条款</div>
+      </div>
+      <div>
+        <div class="trust-item-num">7</div>
+        <div class="trust-item-label">覆盖法规市场</div>
+      </div>
+      <div>
+        <div class="trust-item-num">12,860+</div>
+        <div class="trust-item-label">已审核产品</div>
+      </div>
+      <div>
+        <div class="trust-item-num">98.5%</div>
+        <div class="trust-item-label">客户满意度</div>
+      </div>
+      <div>
+        <div class="trust-item-num">3 min</div>
+        <div class="trust-item-label">平均出报告时间</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 核心模块:提交区 ========== -->
+  <section class="section" style="padding-top: 96px;">
+    <div class="section-inner">
+      <div class="submit-panel" id="submitPanel">
+        <h2>📤 创建您的第一个审核任务</h2>
+        <p class="submit-panel-subtitle">无需登录即可填写表单 · 提交时登录即可(注册即送 1 次免费扫描)</p>
+
+        <form class="submit-form" id="quickSubmitForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label">产品名称 <span style="color:#DC2626;">*</span></label>
+            <input type="text" class="form-input" placeholder="例如:儿童塑料积木套装" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">产品品类 <span style="color:#DC2626;">*</span></label>
+            <select class="form-input" id="productCategory" required>
+              <option value="">加载中...</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">目标市场 <span style="color:#DC2626;">*</span>(可多选)</label>
+            <div class="market-chips" id="marketChips"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📄 包装平面图</label>
+            <div class="file-upload" id="packageUpload">
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
+              <div class="file-upload-icon">📤</div>
+              <div class="file-upload-text">点击或拖拽上传<br/><strong>PDF / JPG / PNG</strong><br/>(正 / 反 / 侧 三视图)</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📋 产品说明书(可选)</label>
+            <div class="file-upload" id="manualUpload">
+              <input type="file" accept=".pdf,.doc,.docx" hidden />
+              <div class="file-upload-icon">📋</div>
+              <div class="file-upload-text">点击或拖拽上传<br/><strong>PDF / DOC</strong><br/>(可选,提升准确度)</div>
+            </div>
+          </div>
+
+          <div class="form-group full" style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-cta" style="flex: 1; min-width: 200px;">🚀 提交并开始审核</button>
+            <button type="button" class="btn btn-secondary" id="btnTryDemo" style="flex: 1; min-width: 200px;">🎬 试看示例报告</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 我的任务看板(登录后) ========== -->
+  <section class="section section-alt" id="taskBoardSection" style="display: none;">
+    <div class="section-inner">
+      <div class="section-eyebrow">MY TASKS</div>
+      <h2 class="section-title">📋 我的审核任务</h2>
+      <p class="section-subtitle">实时跟踪您的所有审核任务进度</p>
+
+      <div class="task-board">
+        <div class="task-stat">
+          <div class="task-stat-num">12</div>
+          <div class="task-stat-label">总任务数</div>
+        </div>
+        <div class="task-stat stat-active">
+          <div class="task-stat-num">2</div>
+          <div class="task-stat-label">审核中</div>
+        </div>
+        <div class="task-stat stat-done">
+          <div class="task-stat-num">8</div>
+          <div class="task-stat-label">已完成</div>
+        </div>
+        <div class="task-stat stat-fix">
+          <div class="task-stat-num">2</div>
+          <div class="task-stat-label">待整改</div>
+        </div>
+      </div>
+
+      <div class="task-list" id="taskList">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <div class="text-center mt-6">
+        <a class="btn btn-outline" href="dashboard.html">查看完整任务历史 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 三大痛点解决方案(替换三大支柱) ========== -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">WHY US</div>
+      <h2 class="section-title">为什么选择我们</h2>
+      <p class="section-subtitle">聚焦出海卖家最关心的 3 个核心问题</p>
+
+      <div class="pain-grid">
+        <div class="pain-card pain-fast">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-stat">3 分钟</div>
+          <div class="pain-title">极速出报告</div>
+          <div class="pain-desc">上传包装图后,系统自动识别文字、回收标志、警告语,3 分钟内输出完整风险评估,告别 5-7 天人工审核等待。</div>
+        </div>
+
+        <div class="pain-card pain-precise">
+          <div class="pain-icon">🎯</div>
+          <div class="pain-stat">100%</div>
+          <div class="pain-title">法条精确定位</div>
+          <div class="pain-desc">每条违规点都附带具体法规原文、条款编号与官方链接,整改方向清晰可执行,无需自己翻法规手册。</div>
+        </div>
+
+        <div class="pain-card pain-easy">
+          <div class="pain-icon">🤝</div>
+          <div class="pain-stat">5 步</div>
+          <div class="pain-title">极简操作流程</div>
+          <div class="pain-desc">从注册到拿到报告,只需 5 步。不需要懂法规、不需要学专业术语,产品经理和运营都能上手。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 操作演示(替代五阶段) ========== -->
+  <section class="demo-section">
+    <div class="section-inner">
+      <div class="section-eyebrow">HOW IT WORKS</div>
+      <h2 class="section-title">5 步出报告 · 操作演示</h2>
+      <p class="section-subtitle">上传 → AI 识别 → 法条匹配 → 风险评估 → 输出报告</p>
+
+      <div class="demo-flow">
+        <div class="demo-step">
+          <div class="demo-step-num">1</div>
+          <div class="demo-step-icon">📤</div>
+          <div class="demo-step-title">上传包装图</div>
+          <div class="demo-step-desc">正 / 反 / 侧三视图,PDF 或 JPG</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-num">2</div>
+          <div class="demo-step-icon">🤖</div>
+          <div class="demo-step-title">AI 自动识别</div>
+          <div class="demo-step-desc">文字、回收标志、警告语、CE 标记</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-num">3</div>
+          <div class="demo-step-icon">📚</div>
+          <div class="demo-step-title">法规匹配</div>
+          <div class="demo-step-desc">150+ 条法规条款精准匹配</div>
+        </div>
+        <div class="demo-step">
+          <div class="demo-step-num">4</div>
+          <div class="demo-step-icon">⚠️</div>
+          <div class="demo-step-title">风险评估</div>
+          <div class="demo-step-desc">高 / 中 / 低三级可视化</div>
+        </div>
+      </div>
+
+      <div class="demo-screenshot">
+        <h3 style="text-align: center; margin-bottom: 16px;">🎬 实际审核效果演示</h3>
+        <div class="demo-img-wrap">
+          <div class="demo-img-mock">📦</div>
+          <div class="demo-mark mark-1">⚠️ 窒息警告缺失<br/>(16 CFR 1500.19)</div>
+          <div class="demo-mark mark-2">回收代码位置错误<br/>(PPWD)</div>
+          <div class="demo-mark mark-3">CE 标志偏小<br/>(EC 765/2008)</div>
+        </div>
+        <div class="demo-legend">
+          <div class="demo-legend-item">
+            <div class="demo-legend-dot dot-high"></div>
+            <span>高风险 · 必须立即整改</span>
+          </div>
+          <div class="demo-legend-item">
+            <div class="demo-legend-dot dot-mid"></div>
+            <span>中风险 · 建议尽快处理</span>
+          </div>
+          <div class="demo-legend-item">
+            <div class="demo-legend-dot dot-low"></div>
+            <span>低风险 · 注意改进</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 支持的法规市场(压缩) ========== -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">REGULATORY COVERAGE</div>
+      <h2 class="section-title">支持的法规市场</h2>
+      <p class="section-subtitle">点击查看详情 · 持续更新中</p>
+
+      <div class="markets-compact" id="marketsCompact">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <div class="text-center mt-6">
+        <a class="btn btn-outline" href="regulations.html">查看完整法规库 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 定价套餐 ========== -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="section-eyebrow">PRICING</div>
+      <h2 class="section-title">简单透明的套餐</h2>
+      <p class="section-subtitle">注册即享 1 次免费扫描 · 无信用卡 · 随时升级</p>
+
+      <div class="plans-grid" id="plansGrid">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">产品</div>
+          <a class="footer-link" href="index.html#submitPanel">立即审核</a>
+          <a class="footer-link" href="regulations.html">法规库</a>
+          <a class="footer-link" href="new-task.html">新建审核任务</a>
+          <a class="footer-link" href="report-detail.html">报告样例</a>
+        </div>
+        <div>
+          <div class="footer-title">账户</div>
+          <a class="footer-link" href="dashboard.html">我的任务</a>
+          <a class="footer-link" href="dashboard.html#subscription">订阅管理</a>
+          <a class="footer-link" href="dashboard.html#profile">个人资料</a>
+        </div>
+        <div>
+          <div class="footer-title">关于</div>
+          <a class="footer-link" href="about.html">关于我们</a>
+          <a class="footer-link" href="about.html#technology">技术架构</a>
+          <a class="footer-link" href="about.html#contact">联系我们</a>
+        </div>
+        <div>
+          <div class="footer-title">说明</div>
+          <span class="footer-link">本工具仅作合规建议,</span>
+          <span class="footer-link">不替代法律意见。</span>
+          <span class="footer-link">© 2026 全球包装合规审核 · v2.0</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 全球包装合规审核 · v2.0 · 工具型 SaaS 版本
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== 登录/注册模态框 ========== -->
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描 · 无需信用卡</div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" placeholder="至少 8 位" required />
+        </div>
+        <button type="submit" class="auth-submit">登录</button>
+        <div class="auth-fineprint">登录即同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div>
+      </form>
+
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>设置密码</label>
+          <input type="password" placeholder="至少 8 位" required />
+        </div>
+        <div class="form-group">
+          <label>公司名称(可选)</label>
+          <input type="text" placeholder="例如:ABC Trading Co." />
+        </div>
+        <button type="submit" class="auth-submit">注册并领取 1 次免费扫描</button>
+        <div class="auth-fineprint">注册即同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== Scripts ========== -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

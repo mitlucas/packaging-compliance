@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于我们 · 技术架构</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon">📦</span>
+        <span>包装合规审核</span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="regulations.html">法规库</a></li>
+        <li><a href="new-task.html">新建审核</a></li>
+        <li><a href="about.html" class="active">关于我们</a></li>
+        <li><a href="report-detail.html">报告样例</a></li>
+      </ul>
+      <div class="user-menu">
+        <button class="btn-register" id="btnShowRegister">注册</button>
+        <button class="btn-login" id="btnShowLogin">登录</button>
+      </div>
+      <button class="navbar-toggle" id="navbarToggle">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">ABOUT US · 技术架构</span>
+      <h1 class="hero-title">关于我们</h1>
+      <p class="hero-subtitle">
+        一群懂合规的工程师 + 一群懂技术的合规专家<br/>
+        把出海合规做成可批量交付的产品
+      </p>
+    </div>
+  </header>
+
+  <!-- 团队介绍 -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">OUR TEAM</div>
+      <h2 class="section-title">谁在背后做这件事</h2>
+      <p class="section-subtitle">工程能力 × 合规专业 × 跨境电商实战</p>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon">🛠️</div>
+          <div class="pain-title">工程团队</div>
+          <div class="pain-desc">前互联网大厂资深工程师,负责 AI 识别引擎、法规匹配引擎、报告生成系统。系统已稳定运行 18 个月。</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📚</div>
+          <div class="pain-title">合规专家</div>
+          <div class="pain-desc">来自 SGS / TÜV / Intertek 等国际检测机构,负责法规数据库维护、违规点规则、报告质量审核。</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🚢</div>
+          <div class="pain-title">出海卖家顾问</div>
+          <div class="pain-desc">来自亚马逊 / 速卖通 / TikTok Shop 头部卖家,提供产品视角的实际反馈,确保报告"接地气"。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术架构 -->
+  <section class="section section-alt" id="technology">
+    <div class="section-inner">
+      <div class="section-eyebrow">TECHNOLOGY</div>
+      <h2 class="section-title">技术架构</h2>
+      <p class="section-subtitle">3 层架构 · 法规数据 / 规则引擎 / 用户交互</p>
+
+      <div class="phases-timeline">
+        <div class="phase-card">
+          <span class="phase-num">LAYER 1</span>
+          <h3 class="phase-name">法规数据库</h3>
+          <p class="phase-task">结构化存储 150+ 条法规条款,每个条款含:编号 / 名称 / 适用范围 / 限制值 / 官方链接 / 案例 / 更新频率。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">数据源</span>
+            CPSC / FTC / 欧盟 OJ / 德国 LUCID / 英国 gov.uk / 加拿大 CCPSA / GSO 等官方源
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">LAYER 2</span>
+          <h3 class="phase-name">规则引擎 + AI</h3>
+          <p class="phase-task">基于上传图片的 OCR + 视觉识别 → 法规匹配 → 风险评估 → 报告生成。规则引擎 + 大模型辅助判断。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">核心算法</span>
+            OCR + Resin Code 识别 + 警告语检测 + 法条匹配 + 风险等级评估
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">LAYER 3</span>
+          <h3 class="phase-name">用户交互层</h3>
+          <p class="phase-task">Web 端 SaaS + 邮件通知 + 团队协作。注册用户可在仪表盘查看历史报告、订阅套餐、邀请团队成员。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">用户路径</span>
+            注册 → 上传 → 3 分钟出报告 → 整改 → 复核
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五阶段服务路径(B 端参考) -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">SERVICE EVOLUTION · B 端参考</div>
+      <h2 class="section-title">服务演进路径</h2>
+      <p class="section-subtitle">面向 B 端大客户 / 战略合作伙伴 · 我们如何把服务做成产品</p>
+
+      <div class="phases-timeline">
+        <div class="phase-card">
+          <span class="phase-num">PHASE 1</span>
+          <h3 class="phase-name">验证 + 知识库搭建</h3>
+          <p class="phase-task">锁定法规数据源,建立结构化索引,验证知识有效性,建立标准审查模板。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">交付物</span>
+            法规索引表 · 风险点清单 · 标准审查模板
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">PHASE 2</span>
+          <h3 class="phase-name">产品化 — 快审服务</h3>
+          <p class="phase-task">开发"扫描 + 自动报告"功能,实现全品类扫描,并配套季度更新与法规变更提醒机制。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">交付物</span>
+            快审报告模板 · 更新服务 SOP
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">PHASE 3</span>
+          <h3 class="phase-name">工具化 — 用户自助</h3>
+          <p class="phase-task">搭建核心流程:用户上传包装图 → 结构化法规比对 → 输出风险报告。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">交付物</span>
+            Web 平台 · 比对引擎逻辑文档
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">PHASE 4</span>
+          <h3 class="phase-name">渠道搭建</h3>
+          <p class="phase-task">建立服务分销与合作渠道 — 独立站、跨境平台生态、代理合作等。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">交付物</span>
+            渠道计划书
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-num">PHASE 5</span>
+          <h3 class="phase-name">规模化运营</h3>
+          <p class="phase-task">实现服务批量交付、客户分层、订阅制 — 会员制、年度订阅、批量折扣。</p>
+          <div class="phase-deliver">
+            <span class="phase-deliver-label">交付物</span>
+            规模化运营方案
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 / 合作 -->
+  <section class="section section-alt" id="contact">
+    <div class="section-inner">
+      <div class="section-eyebrow">CONTACT</div>
+      <h2 class="section-title">联系我们</h2>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon">📧</div>
+          <div class="pain-title">产品咨询</div>
+          <div class="pain-desc">产品使用问题、功能建议、Bug 反馈<br/><strong>support@example.com</strong></div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">💼</div>
+          <div class="pain-title">商务合作</div>
+          <div class="pain-desc">渠道合作、API 接入、企业定制<br/><strong>bd@example.com</strong></div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📰</div>
+          <div class="pain-title">媒体 / 学术</div>
+          <div class="pain-desc">采访、合规研究合作<br/><strong>press@example.com</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">© 2026 全球包装合规审核 · v2.0 · 工具型 SaaS 版本</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseModal">✕</button>
+      <div class="modal-title">👋 欢迎使用</div>
+      <div class="modal-subtitle">注册即送 1 次极速扫描</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">登录</button>
+        <button class="modal-tab" data-tab="register">注册</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">登录</button>
+      </form>
+      <form class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label>邮箱</label><input type="email" required /></div>
+        <div class="form-group"><label>密码</label><input type="password" required /></div>
+        <button type="submit" class="auth-submit">注册并领取</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

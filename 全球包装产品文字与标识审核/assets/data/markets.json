@@ -1,0 +1,83 @@
+{
+  "markets": [
+    {
+      "code": "US",
+      "name": "美国",
+      "icon": "🇺🇸",
+      "region": "北美",
+      "regulations": ["CPSC", "FTC", "Prop 65"],
+      "highlights": ["窒息警告(塑料袋)", "回收标志错误", "Prop 65 警示语"],
+      "color": "#1E40AF",
+      "doc_required": ["CPC", "CCPIA Report"]
+    },
+    {
+      "code": "EU",
+      "name": "欧盟",
+      "icon": "🇪🇺",
+      "region": "欧洲",
+      "regulations": ["CE", "PPWD", "REACH", "CLP"],
+      "highlights": ["化学物质声明缺失", "塑料税申报遗漏", "CE 标志不规范"],
+      "color": "#0F766E",
+      "doc_required": ["DoC", "SDS"]
+    },
+    {
+      "code": "DE",
+      "name": "德国",
+      "icon": "🇩🇪",
+      "region": "欧洲",
+      "regulations": ["Verpackungsgesetz", "LUCID"],
+      "highlights": ["未在 LUCID 注册", "未参与绿点系统", "包装重量数据有误"],
+      "color": "#0F766E",
+      "doc_required": ["LUCID 注册号", "绿点系统参与证明"]
+    },
+    {
+      "code": "UK",
+      "name": "英国",
+      "icon": "🇬🇧",
+      "region": "欧洲",
+      "regulations": ["UKCA", "EPR"],
+      "highlights": ["CE 当成 UKCA", "EPR 注册未做", "英代地址缺失"],
+      "color": "#0F766E",
+      "doc_required": ["UKCA DoC", "英代协议"]
+    },
+    {
+      "code": "CA",
+      "name": "加拿大",
+      "icon": "🇨🇦",
+      "region": "北美",
+      "regulations": ["CCPSA", "Bilingual Labeling"],
+      "highlights": ["未做法英双语", "法语窒息警告缺失", "CCPSA 报告未备"],
+      "color": "#1E40AF",
+      "doc_required": ["CCPSA SOR/2011-17"]
+    },
+    {
+      "code": "UAE",
+      "name": "阿联酋",
+      "icon": "🇦🇪",
+      "region": "中东",
+      "regulations": ["GSO", "ESMA", "MOIAT"],
+      "highlights": ["阿拉伯文标注缺失", "清真认证缺失", "GSO 标志位置错"],
+      "color": "#DC2626",
+      "doc_required": ["ECAS 证书", "清真认证"]
+    },
+    {
+      "code": "CHILD",
+      "name": "儿童产品(跨市场)",
+      "icon": "🧒",
+      "region": "跨市场",
+      "regulations": ["EN 71", "ASTM F963"],
+      "highlights": ["年龄警示缺失", "小部件窒息标志缺失", "化学迁移测试报告缺失"],
+      "color": "#F59E0B",
+      "doc_required": ["EN 71 报告", "ASTM F963 报告"]
+    }
+  ],
+  "categories": [
+    {"code": "TOY", "name": "玩具", "icon": "🧸"},
+    {"code": "ELEC", "name": "电子产品", "icon": "🔌"},
+    {"code": "FOOD", "name": "食品接触", "icon": "🍽️"},
+    {"code": "COSM", "name": "化妆品", "icon": "💄"},
+    {"code": "TXT", "name": "纺织服装", "icon": "👕"},
+    {"code": "MED", "name": "医疗器械", "icon": "💊"},
+    {"code": "GEN", "name": "一般消费品", "icon": "📦"}
+  ]
+}
